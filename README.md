@@ -1,47 +1,99 @@
-# API_INTEGRATION
+# 🌦️ SkyCast – Advanced Weather Dashboard
 
-COMPANY:CODTECH IT SOLUTION
+SkyCast is a responsive weather dashboard developed using **HTML, CSS, and JavaScript**. It provides real-time weather information, air quality details, wind conditions, and weather forecasts for different cities.
 
-NAME:DIVYA SHREE B
+## 🚀 Features
 
-INTERN ID:COD08111
+- **City Search:** Search for weather information by entering a city name.
+- **Current Weather:** Displays temperature, weather condition, humidity, and feels-like temperature.
+- **Wind Information:** Shows wind speed, wind direction, wind gusts, and breeze classification.
+- **Hourly Forecast:** Displays upcoming hourly weather conditions.
+- **5-Day Forecast:** Provides weather predictions for the next five days.
+- **Air Quality Index (AQI):** Displays AQI, PM2.5, PM10, and ozone information.
+- **UV Index:** Shows UV intensity and its risk category.
+- **Sunrise and Sunset:** Displays daily sunrise and sunset timings.
+- **Current Location:** Detects the user's location to display local weather.
+- **Temperature Conversion:** Switches between Celsius and Fahrenheit.
+- **Dark and Light Mode:** Allows users to change the dashboard theme.
 
-DOMAIN:FULL STACK WEB DEVELOPMENT
+## 🛠️ Technologies Used
 
-DURATION:4 WEEKS
+| Technology | Purpose |
+|---|---|
+| HTML5 | Structure of the dashboard |
+| CSS3 | Styling and responsive design |
+| JavaScript | Application logic and API integration |
+| Open-Meteo Weather API | Weather data and forecasts |
+| Open-Meteo Geocoding API | City search and coordinates |
+| Open-Meteo Air Quality API | Air quality information |
 
-MENTOR:NEELA SANTOSH
+## 📁 Project Structure
 
-DESCRIPTION:In modern web development, integrating APIs (Application Programming Interfaces) allows developers to fetch dynamic, real-time data from external services and display it on their websites. This not only enhances interactivity but also provides up-to-date information to users. One common use case is creating a responsive webpage that fetches data from a public API such as weather updates.
+```text
+SkyCast-Weather-Dashboard/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
 
-In this project, a responsive webpage is developed that fetches data from a public API (e.g., the OpenWeatherMap API ) and dynamically displays it to users. The user interface is built using HTML for structure, CSS for styling and responsiveness, and JavaScript to handle the logic for data fetching and rendering.
+## ⚙️ How to Run the Project
 
-The core functionality is achieved through JavaScript’s fetch() method, which performs HTTP GET requests to retrieve data from the selected public API. For instance, when a user enters a city name and clicks the "Get Weather" button, a request is made to the weather API using that city as a query parameter. Once the data is received in JSON format, JavaScript parses the response and updates the webpage DOM to display relevant information such as temperature, weather condition, humidity, and wind speed.
+1. Download or clone this repository.
+2. Open the project folder in Visual Studio Code.
+3. Install the **Live Server** extension.
+4. Right-click `index.html`.
+5. Select **Open with Live Server**.
+6. Search for a city to view its weather information.
 
-To ensure that the webpage works well across devices, responsive web design principles are applied using CSS3. Layouts are built with Flexbox, and media queries are used to adapt the design to different screen sizes—from desktops to smartphones. This ensures an optimal user experience regardless of the device used.
+**Note:** Internet access is required to retrieve live weather and air quality data. Location access generally requires localhost or HTTPS.
 
-The tools and technologies used in this project include:
+## 🌐 APIs Used
 
-HTML5: For building the semantic structure of the webpage.
+SkyCast uses the Open-Meteo API services:
 
-CSS3: For styling and making the design responsive using Flexbox and media queries.
+- **Weather Forecast API:**  
+  https://open-meteo.com/en/docs
 
-JavaScript (ES6+): For handling logic, making API calls, and dynamically updating content.
+- **Geocoding API:**  
+  https://open-meteo.com/en/docs/geocoding-api
 
-OpenWeatherMap API : As the public API source for real-time weather/news data.
+- **Air Quality API:**  
+  https://open-meteo.com/en/docs/air-quality-api
 
-Visual Studio Code: As the primary code editor for writing and managing the project files.
+These APIs provide weather forecasts, geographical coordinates, and air quality information.
 
-Git: For version control and tracking code changes.
+## 🔄 How It Works
 
-Chrome DevTools: For debugging and testing responsiveness during development.
+1. The user enters a city name.
+2. The Geocoding API finds the city's latitude and longitude.
+3. The Weather API retrieves current weather and forecast information.
+4. The Air Quality API retrieves AQI and pollutant details.
+5. JavaScript processes the API responses.
+6. The dashboard displays the information dynamically.
 
-To make the application user-friendly, JavaScript includes proper error handling. If a user enters an invalid input or if the API request fails (due to network issues or incorrect API key), an error message is displayed instead of leaving the interface blank. This enhances the robustness of the webpage.
+## 🎯 Project Objective
 
-This project is also a demonstration of asynchronous programming with JavaScript using Promises and async/await syntax, enabling smooth data fetching without blocking the UI. Although API keys may be included in the script for demonstration, best practices suggest securing them using environment variables or server-side handling in production.
+The main objective of SkyCast is to provide users with weather forecasts and environmental information through a simple, attractive, and user-friendly dashboard.
 
-In conclusion, this responsive webpage effectively demonstrates how to integrate external data sources into a modern frontend project using public APIs. By leveraging basic web technologies and developer tools, the project offers a strong introduction to real-time web development, dynamic data handling, and responsive design—skills essential in today's data-driven web landscape.
+## 🔮 Future Enhancements
 
-#OUTPUT:
+- Weather alerts and notifications.
+- Interactive weather maps.
+- Weather comparison between multiple cities.
+- More detailed 7-day forecasts.
+- Historical weather analysis.
+- Improved mobile experience.
 
-![Image](https://github.com/user-attachments/assets/6a29e9b1-9b42-4c22-9b12-e269493e76a2)
+## 👩‍💻 Developed By
+
+**Divya Shree B.**
+
+Computer Science and Business Systems (CSBS)
+
+**Project:** SkyCast – Advanced Weather Dashboard
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
