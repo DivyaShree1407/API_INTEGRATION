@@ -1,18 +1,229 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weather App</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCast | Weather Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="weather-container">
-    <h2>Weather App</h2>
-    <input type="text" id="city" placeholder="Enter city name" />
-    <button id="weatherBtn">Get Weather</button>
-    <div class="weather-result" id="weather"></div>
-  </div>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="app-shell">
+
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">☀</span>
+        <span>Sky<span>Cast</span></span>
+      </a>
+
+      <div class="top-actions">
+        <span class="live-dot">LIVE WEATHER</span>
+        <button class="icon-button" id="unitBtn">°C</button>
+        <button class="icon-button" id="themeBtn">☾</button>
+      </div>
+    </header>
+
+    <section class="search-row">
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="cityInput" type="text"
+          placeholder="Search city, e.g. Chennai">
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <button class="location-btn" id="locationBtn">
+        ◎ <span>Use my location</span>
+      </button>
+    </section>
+
+    <div class="status" id="status">Loading weather...</div>
+
+    <section class="hero-grid">
+
+      <article class="current-card panel">
+        <div class="current-top">
+          <div>
+            <p class="eyebrow">CURRENT WEATHER</p>
+            <h1 id="cityName">Chennai</h1>
+            <p class="muted" id="dateLabel">--</p>
+          </div>
+          <div class="weather-symbol" id="mainIcon">☀️</div>
+        </div>
+
+        <div class="temperature-line">
+          <div class="temperature" id="temperature">--°</div>
+          <div class="condition">
+            <strong id="condition">Loading...</strong>
+            <span id="highLow">H: --° L: --°</span>
+          </div>
+        </div>
+
+        <p class="feels" id="feelsLike">Feels like --°</p>
+
+        <div class="sun-strip">
+          <div>
+            <span>🌅</span>
+            <small>SUNRISE</small>
+            <strong id="sunrise">--:--</strong>
+          </div>
+
+          <div class="sun-track">
+            <span></span>
+          </div>
+
+          <div>
+            <span>🌇</span>
+            <small>SUNSET</small>
+            <strong id="sunset">--:--</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="highlight-card panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TODAY'S OVERVIEW</p>
+            <h2>Weather Highlights</h2>
+          </div>
+          <span class="heading-mark">✦</span>
+        </div>
+
+        <div class="metric-grid">
+
+          <div class="metric">
+            <div class="metric-label">💧 Humidity</div>
+            <strong id="humidity">--%</strong>
+            <small>Moisture in air</small>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">🌬️ Wind Speed</div>
+            <strong id="wind">-- km/h</strong>
+            <small id="windDirection">Direction: --</small>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">🍃 Breeze</div>
+            <strong id="breeze">--</strong>
+            <small id="gust">Gusts: -- km/h</small>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">🧭 Pressure</div>
+            <strong id="pressure">-- hPa</strong>
+            <small>Sea-level pressure</small>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">☀️ UV Index</div>
+            <strong id="uv">--</strong>
+            <small id="uvNote">UV exposure</small>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">🌡️ Dew Point</div>
+            <strong id="dewPoint">--°</strong>
+            <small>Comfort indicator</small>
+          </div>
+
+        </div>
+      </article>
+    </section>
+
+    <section class="panel forecast-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEXT 24 HOURS</p>
+          <h2>Hourly Forecast</h2>
+        </div>
+        <span class="muted small">Local time</span>
+      </div>
+
+      <div class="hourly-list" id="hourlyForecast">
+        <div class="skeleton"></div>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+
+      <article class="panel forecast-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PLAN AHEAD</p>
+            <h2>5-Day Forecast</h2>
+          </div>
+        </div>
+
+        <div class="daily-list" id="dailyForecast">
+          <div class="skeleton"></div>
+        </div>
+      </article>
+
+      <article class="panel air-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BREATHE BETTER</p>
+            <h2>Air Quality</h2>
+          </div>
+          <span class="air-icon">◉</span>
+        </div>
+
+        <div class="aqi-main">
+          <div class="aqi-number" id="aqi">--</div>
+          <div>
+            <strong id="aqiLabel">Loading</strong>
+            <p id="aqiAdvice">Checking local air quality...</p>
+          </div>
+        </div>
+
+        <div class="aqi-bar">
+          <span id="aqiBar"></span>
+        </div>
+
+        <div class="pollutants">
+          <div>
+            <small>PM2.5</small>
+            <strong id="pm25">--</strong>
+            <small>μg/m³</small>
+          </div>
+
+          <div>
+            <small>PM10</small>
+            <strong id="pm10">--</strong>
+            <small>μg/m³</small>
+          </div>
+
+          <div>
+            <small>Ozone</small>
+            <strong id="ozone">--</strong>
+            <small>μg/m³</small>
+          </div>
+        </div>
+
+        <p class="source-note">
+          Air quality data powered by Open-Meteo.
+        </p>
+      </article>
+
+    </section>
+
+    <footer>
+      SkyCast Weather Dashboard
+      <span>•</span>
+      Weather data powered by Open-Meteo
+    </footer>
+
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>
